@@ -30,4 +30,6 @@ A personal portfolio website inspired by the UI design of **Persona 3 Reload**, 
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/[username]/personal-website-p3r.gitnpm
+
+git clone https://github.com/christianperdana/personal-website-p3r.gitnpm
+
