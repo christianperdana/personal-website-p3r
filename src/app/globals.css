@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --p3-deep-blue: #003153;
+    --p3-cyan: #00D2FF;
+    --p3-white: #FFFFFF;
+  }
+
+  body {
+    @apply bg-p3-deep-blue text-p3-white overflow-x-hidden;
+  }
+
+  /* Custom Scrollbar ala P3R */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-p3-deep-blue;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-p3-cyan/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-p3-cyan/50;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+
+  /* Efek Glassmorphism dengan Cyan */
+  .glass-p3 {
+    @apply backdrop-blur-xl bg-p3-deep-blue/40 border border-p3-cyan/30;
+    box-shadow: 0 8px 32px rgba(0, 49, 83, 0.2);
+  }
+
+  /* Utilitas Teks Miring (Skew) */
+  .skew-menu {
+    transform: skewX(-12deg);
+  }
+
+  .skew-menu-reverse {
+    transform: skewX(12deg);
+  }
+
+  /* Untuk membungkus teks agar tidak ikut miring */
+  .unskew-text {
+    transform: skewX(12deg);
+    display: inline-block;
+  }
+
+  .unskew-text-reverse {
+    transform: skewX(-12deg);
+    display: inline-block;
+  }
+
+  /* Glow Effect Cyan */
+  .text-glow-cyan {
+    text-shadow: 0 0 20px #00D2FF, 0 0 40px #00D2FF;
+  }
 }
